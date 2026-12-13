@@ -148,7 +148,7 @@ $("cats").innerHTML='<li onclick="cat=-1;go()">全部商品</li>'+CATS.map(funct
 ["a","b","n","r","pr"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter")go()})});
 ini();
 
-var SB_URL='https://YOUR-PROJECT.supabase.co',SB_KEY='YOUR-ANON-KEY',USER=null,sb=null,BASE=SB_URL+'/storage/v1/object/public/photos/';
+var SB_URL='https://mxbbslsqublqgadzpgdy.supabase.co',SB_KEY='ap-northeast-1',USER=null,sb=null,BASE=SB_URL+'/storage/v1/object/public/photos/';
 function ok(){return !!USER}
 function msg(e){($('im')||$('pmsg')).textContent='操作失敗：'+(e.message||e)}
 function ini(){if(SB_URL.indexOf('YOUR')>=0){$('msg').textContent='尚未設定 Supabase 網址與金鑰';return}sb=supabase.createClient(SB_URL,SB_KEY);sb.auth.getSession().then(function(r){if(r.data.session){USER=r.data.session.user;enter()}});setInterval(function(){if(USER&&!CUR)loadAll()},30000)}
