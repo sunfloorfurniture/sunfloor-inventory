@@ -99,7 +99,7 @@ main{flex:1;min-width:0}
 </div>
 
 <div id=dt></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.76.0/dist/umd/supabase.min.js"></script>
 <script>
 var CATS=["沙發","茶几","邊桌","餐桌","餐椅","櫃體","床架與床墊","其他"];
 var COL={"原木色":"#d9b27c","白色":"#f4f4f4","拿鐵色":"#9a8680","胡桃色":"#6b5646","藍色":"#2f5d8a","黑色":"#2b2b2b"};
@@ -146,13 +146,15 @@ function pgo(p){page=p;draw();window.scrollTo(0,0)}
 $("cats").innerHTML='<li onclick="cat=-1;go()">全部商品</li>'+CATS.map(function(c,i){return '<li onclick="cat='+i+';go()">'+esc(c)+'</li>'}).join("");
 ["u","p"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter")login()})});
 ["a","b","n","r","pr"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter")go()})});
-ini();
 
-var SB_URL='https://mxbbslsqublqgadzpgdy.supabase.co',SB_KEY='ap-northeast-1',USER=null,sb=null,BASE=SB_URL+'/storage/v1/object/public/photos/';
+var SB_URL='https://mxbbslsqublqgadzpgdy.supabase.co',SB_KEY='sb_publishable_UQtlDclrouma0vpoX0c68g_poAnsBEJ',USER=null,sb=null,BASE=SB_URL+'/storage/v1/object/public/photos/';
 function ok(){return !!USER}
 function msg(e){($('im')||$('pmsg')).textContent='操作失敗：'+(e.message||e)}
-function ini(){if(SB_URL.indexOf('YOUR')>=0){$('msg').textContent='尚未設定 Supabase 網址與金鑰';return}sb=supabase.createClient(SB_URL,SB_KEY);sb.auth.getSession().then(function(r){if(r.data.session){USER=r.data.session.user;enter()}});setInterval(function(){if(USER&&!CUR)loadAll()},30000)}
-function login(){var u=$('u').value.trim(),p=$('p').value;if(!sb)return;if(!u||!p){$('msg').textContent='帳號或密碼不可空白';return}$('msg').textContent='登入中…';sb.auth.signInWithPassword({email:u,password:p}).then(function(r){if(r.error){$('msg').textContent='帳號或密碼錯誤';return}USER=r.data.user;enter()})}
+function ini(){if(SB_URL.indexOf('YOUR')>=0||SB_KEY.indexOf('YOUR')>=0){$('msg').textContent='尚未設定：請把 index.html 最後面的 YOUR-PROJECT 與 sb_publishable_UQtlDclrouma0vpoX0c68g_poAnsBEJ 換成你的 Supabase 網址與金鑰';return}
+if(typeof supabase==='undefined'){$('msg').textContent='無法載入 Supabase 程式庫，請檢查網路，或換瀏覽器再試';return}
+try{sb=supabase.createClient(SB_URL.trim(),SB_KEY.trim())}catch(e){$('msg').textContent='網址或金鑰格式錯誤：'+e.message;return}
+$('msg').textContent='請輸入帳號密碼';sb.auth.getSession().then(function(r){if(r.data.session){USER=r.data.session.user;enter()}});setInterval(function(){if(USER&&!CUR)loadAll()},30000)}
+function login(){var u=$('u').value.trim(),p=$('p').value;if(!sb){ini();if(!sb)return}if(!u||!p){$('msg').textContent='帳號或密碼不可空白';return}$('msg').textContent='登入中…';sb.auth.signInWithPassword({email:u,password:p}).then(function(r){if(r.error){$('msg').textContent=r.error.status==400?'帳號或密碼錯誤（請確認 Supabase 已建立此帳號並勾選 Auto Confirm）':'登入失敗：'+r.error.message;return}USER=r.data.user;enter()}).catch(function(e){$('msg').textContent='連線失敗：'+e.message})}
 function logout(){sb.auth.signOut().then(function(){location.reload()})}
 function enter(){$('login').style.display='none';$('app').style.display='block';$('out').style.display='';loadAll()}
 function loadAll(){return Promise.all([sb.from('products').select('*').order('sort'),sb.from('stock').select('*'),sb.from('issues').select('*').order('id')]).then(function(r){var e=r[0].error||r[1].error||r[2].error;if(e){$('pmsg').textContent='資料讀取失敗：'+e.message;return}
@@ -169,6 +171,7 @@ function delP(k){sb.from('products').update({photo_path:null}).eq('code',k).then
 function saveS(k){var v=[].map.call(document.querySelectorAll('#dt input[data-i]'),function(e){return Math.max(0,Math.floor(+e.value||0))}),t=new Date().toISOString();sb.from('stock').upsert(v.map(function(q,i){return{code:k,loc:i,qty:q,updated_by:USER.email,updated_at:t}})).then(chk).then(function(){$('sm').textContent='已儲存'}).catch(msg)}
 function addI(k){var f=$('ifl').files[0],m=$('im');if(!f){m.textContent='請先選擇照片';return}if(!/png|jpe?g/.test(f.type)){m.textContent='僅接受 JPG、JPEG、PNG';return}if(f.size>5242880){m.textContent='單張最多 5MB';return}var loc=$('il').value,note=$('ino').value;m.textContent='上傳中…';put('issues',k,f,900).then(function(p){return sb.from('issues').insert({code:k,loc:loc,note:note,photo_path:p,created_by:USER.email})}).then(chk).catch(msg)}
 function delI(b){var k=b.dataset.k,v=ISS[k][+b.dataset.i];sb.from('issues').delete().eq('id',v.id).then(chk).then(function(){sb.storage.from('photos').remove([v.path])}).catch(msg)}
+ini();
 </script>
 </body>
 </html>
