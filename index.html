@@ -101,6 +101,7 @@ main{flex:1;min-width:0}
 <div id=dt></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.76.0/dist/umd/supabase.min.js"></script>
 <script>
+window.onerror=function(m,u,l){var e=document.getElementById('msg');if(e)e.textContent='程式錯誤：'+m+'（行 '+l+'）'};
 var CATS=["沙發","茶几","邊桌","餐桌","餐椅","櫃體","床架與床墊","其他"];
 var COL={"原木色":"#d9b27c","白色":"#f4f4f4","拿鐵色":"#9a8680","胡桃色":"#6b5646","藍色":"#2f5d8a","黑色":"#2b2b2b"};
 // [貨號,名稱,規格,顏色,售價,庫存,暫存倉,備註,採購備註,類別]
@@ -153,8 +154,8 @@ function msg(e){($('im')||$('pmsg')).textContent='操作失敗：'+(e.message||e
 function ini(){if(SB_URL.indexOf('YOUR')>=0||SB_KEY.indexOf('YOUR')>=0){$('msg').textContent='尚未設定：請把 index.html 最後面的 YOUR-PROJECT 與 sb_publishable_UQtlDclrouma0vpoX0c68g_poAnsBEJ 換成你的 Supabase 網址與金鑰';return}
 if(typeof supabase==='undefined'){$('msg').textContent='無法載入 Supabase 程式庫，請檢查網路，或換瀏覽器再試';return}
 try{sb=supabase.createClient(SB_URL.trim(),SB_KEY.trim())}catch(e){$('msg').textContent='網址或金鑰格式錯誤：'+e.message;return}
-$('msg').textContent='請輸入帳號密碼';sb.auth.getSession().then(function(r){if(r.data.session){USER=r.data.session.user;enter()}});setInterval(function(){if(USER&&!CUR)loadAll()},30000)}
-function login(){var u=$('u').value.trim(),p=$('p').value;if(!sb){ini();if(!sb)return}if(!u||!p){$('msg').textContent='帳號或密碼不可空白';return}$('msg').textContent='登入中…';sb.auth.signInWithPassword({email:u,password:p}).then(function(r){if(r.error){$('msg').textContent=r.error.status==400?'帳號或密碼錯誤（請確認 Supabase 已建立此帳號並勾選 Auto Confirm）':'登入失敗：'+r.error.message;return}USER=r.data.user;enter()}).catch(function(e){$('msg').textContent='連線失敗：'+e.message})}
+$('msg').textContent='請輸入帳號密碼（版本 v5，已讀到網址與金鑰）';sb.auth.getSession().then(function(r){if(r.data.session){USER=r.data.session.user;enter()}});setInterval(function(){if(USER&&!CUR)loadAll()},30000)}
+function login(){$('msg').textContent='處理中…';var u=$('u').value.trim(),p=$('p').value;if(!sb){ini();if(!sb)return}if(!u||!p){$('msg').textContent='帳號或密碼不可空白';return}$('msg').textContent='登入中…';setTimeout(function(){if(!USER&&$('msg').textContent=='登入中…')$('msg').textContent='連線逾時：請檢查網路、網址與金鑰'},10000);sb.auth.signInWithPassword({email:u,password:p}).then(function(r){if(r.error){$('msg').textContent=r.error.status==400?'帳號或密碼錯誤（請確認 Supabase 已建立此帳號並勾選 Auto Confirm）':'登入失敗：'+r.error.message;return}USER=r.data.user;enter()}).catch(function(e){$('msg').textContent='連線失敗：'+e.message})}
 function logout(){sb.auth.signOut().then(function(){location.reload()})}
 function enter(){$('login').style.display='none';$('app').style.display='block';$('out').style.display='';loadAll()}
 function loadAll(){return Promise.all([sb.from('products').select('*').order('sort'),sb.from('stock').select('*'),sb.from('issues').select('*').order('id')]).then(function(r){var e=r[0].error||r[1].error||r[2].error;if(e){$('pmsg').textContent='資料讀取失敗：'+e.message;return}
