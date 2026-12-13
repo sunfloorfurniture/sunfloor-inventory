@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>三樓傢飾 SunFloorFurniture 庫存查詢</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#222;--mut:#888;--line:#ddd;--card:#fff;--hd:#000;--pri:#5b9bec;--soft:#f1f4f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--fg:#e6e6e6;--mut:#9aa0a6;--line:#33373c;--card:#1d2024;--soft:#22262b}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:15px}
+header{background:var(--hd);color:#fff;padding:8px 14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;flex-basis:100%;text-align:center}
+header a{color:#fff;text-decoration:none;font-size:17px;cursor:pointer}
+header .r{margin-left:auto;font-size:11px;display:flex;gap:8px;align-items:center}
+header button{font-size:12px;padding:2px 8px}
+#login{min-height:calc(100vh - 90px);display:flex;align-items:center;justify-content:center;background:linear-gradient(#0d0f14,#2a2118 80%,#5a3a1a);padding:20px}
+.lbox{background:#eeeeec;color:#222;width:min(500px,100%);padding:30px 40px;border-radius:3px;text-align:center}
+.lbox h2{font-weight:400;font-size:36px;margin:10px 0 24px}
+.lbox label{display:flex;align-items:center;gap:10px;margin:12px 0}
+.lbox label span{width:40px;text-align:right}
+.lbox input{flex:1;height:38px;padding:0 10px;border:1px solid #ccc;font-size:16px;min-width:0}
+.lbox .go{width:100%;height:44px;background:#5b9bec;color:#fff;border:0;font-size:16px;margin-top:10px;cursor:pointer}
+.lbox small{display:block;margin-top:14px;color:#777}
+#app{display:none;max-width:1200px;margin:0 auto;padding:10px}
+.bar{background:var(--soft);border:1px solid var(--line);padding:8px;display:flex;align-items:center;gap:12px;font-size:13px}
+.bar button{padding:6px 12px;background:var(--card);color:var(--fg);border:1px solid var(--mut);border-radius:3px;cursor:pointer}
+.wrap{display:flex;gap:30px;margin-top:10px;align-items:flex-start}
+aside{width:230px;flex:none;text-align:center}
+aside .logo{margin:6px 0 20px}
+aside ul{list-style:none;padding:0;margin:0;text-align:left}
+aside li{padding:9px 4px;color:var(--mut);cursor:pointer}
+aside li:hover,aside li.on{color:var(--fg);font-weight:700}
+main{flex:1;min-width:0}
+.q{border:1px solid var(--line);padding:12px;display:flex;gap:20px;flex-wrap:wrap}
+.q .f{flex:1;min-width:260px;display:grid;grid-template-columns:auto 1fr;gap:6px 6px;align-items:center}
+.q .f input{height:28px;border:1px solid #666;background:var(--card);color:var(--fg);padding:0 6px;width:100%}
+.rg{display:flex;gap:6px;align-items:center}
+.q .o{display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:200px}
+.q .o label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.sb{background:#111;color:#fff;border:2px solid #555;border-radius:12px;height:26px;width:90px;cursor:pointer;margin-bottom:4px}
+.cat{text-align:center;margin:8px 0}
+.pg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}
+.pg button{min-width:34px;height:32px;border:0;background:#e3e3e3;color:#555;cursor:pointer}
+.pg button.on{background:var(--pri);color:#fff}.pg button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.it{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px;background:var(--card);font-size:12.5px}
+.ph{position:relative;aspect-ratio:1;background:var(--soft);margin-bottom:8px;overflow:hidden;display:flex}.ph img{width:100%;height:100%;object-fit:cover;display:block}.ph .u{flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mut);font-size:13px}.ph .c,.ph .x{position:absolute;top:4px;background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:3px;font-size:12px;padding:2px 7px;cursor:pointer}.ph .c{left:4px}.ph .x{right:4px}
+.it div.l{padding:7px 0;border-top:1px solid var(--line)}
+.it .s{color:#c33;font-weight:600}
+.none{padding:40px;text-align:center;color:var(--mut)}
+.mb{position:fixed;inset:0;background:rgba(0,0,0,.55);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 24px;z-index:50}.md{background:var(--card);max-width:780px;margin:0 auto;padding:18px;border-radius:4px;position:relative}.cl{float:right;padding:4px 10px;cursor:pointer}.dh{display:flex;gap:20px;flex-wrap:wrap;clear:both}.dp{width:260px;max-width:100%}.di{flex:1;min-width:230px}.di h2{font-weight:400;margin:6px 0}.pr{font-size:26px;margin:8px 0}.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sg input,.fr input[type=text],.fr select{height:30px;border:1px solid #888;background:var(--card);color:var(--fg);padding:0 6px}.sg input{width:90px}.fr{display:flex;gap:8px;align-items:center;margin:8px 0}.fr span{width:80px;text-align:right}.fr input[type=text]{flex:1}.sb2{padding:6px 16px;cursor:pointer;margin:6px 0}.iss{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}.it2{display:flex;gap:12px;align-items:center;margin:10px 0}.it2 img{width:84px;height:84px;object-fit:cover}.mt{color:var(--mut)}.er{color:#c33}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.wrap{flex-direction:column}aside{width:100%}aside.hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>三樓傢飾 SunFloorFurniture</h1>
+<a onclick="show('home')">首　頁</a><a onclick="show('inv')">庫存查詢</a>
+<div class="r"><button id="out" style="display:none" onclick="logout()">登出</button><span id="clk"></span></div>
+</header>
+
+<div id="login"><div class="lbox">
+<h2>登入帳號</h2>
+<label><span>帳號</span><input id="u" type="email" placeholder="員工 Email" autocomplete="username"></label>
+<label><span>密碼</span><input id="p" type="password" autocomplete="current-password"></label>
+<button class="go" onclick="login()">登入</button>
+<small id="msg">請輸入帳號密碼</small>
+</div></div>
+
+<div id="app">
+<div class="bar"><button onclick="document.getElementById('side').classList.toggle('hide')">☰ 選單</button>商品分類選單</div>
+<div class="wrap">
+<aside id="side">
+<div class="logo"><div style="font-size:24px;font-weight:700;letter-spacing:4px">三樓傢飾</div><div style="letter-spacing:1px;margin-top:4px">SunFloorFurniture</div></div>
+<ul id="cats"></ul>
+</aside>
+<main>
+<div class="q">
+<div class="f">
+<span>貨號區間：</span><div class="rg"><input id="a"> ~ <input id="b"></div>
+<span>貨品名稱：</span><input id="n">
+<span>備註說明：</span><input id="r">
+<span>採購備註：</span><input id="pr">
+</div>
+<div class="o">
+<button class="sb" onclick="go()">查詢</button>
+<label><input type="checkbox" id="z"> 零庫存不顯示</label>
+<label><input type="checkbox" id="t"> 只顯示暫存倉品項</label>
+<label><input type="checkbox" id="h"> 有庫存商品（包含暫存倉）</label>
+</div>
+</div>
+<div class="cat" id="ct">商品類別</div>
+<div class="cat" id="pmsg" style="color:#c33"></div><div class="pg" id="pg"></div>
+<div class="grid" id="gd"></div>
+</main>
+</div>
+</div>
+
+<div id=dt></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var CATS=["沙發","茶几","邊桌","餐桌","餐椅","櫃體","床架與床墊","其他"];
+var COL={"原木色":"#d9b27c","白色":"#f4f4f4","拿鐵色":"#9a8680","胡桃色":"#6b5646","藍色":"#2f5d8a","黑色":"#2b2b2b"};
+// [貨號,名稱,規格,顏色,售價,庫存,暫存倉,備註,採購備註,類別]
+var D=[];
+var cat=-1,page=1,PS=12,view=[];
+function $(i){return document.getElementById(i)}
+function tick(){var d=new Date(),w="日一二三四五六"[d.getDay()],p=function(n){return String(n).padStart(2,"0")};
+$("clk").textContent="現在時間: "+d.getFullYear()+" 年 "+(d.getMonth()+1)+" 月 "+d.getDate()+" 日 星期"+w+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())}
+setInterval(tick,1000);tick();
+var PH={};
+function photo(x){var k=x[0],s=PH[k],i='<input type="file" accept="image/*" hidden data-k="'+k+'" onchange="upP(this)">';return '<div class="ph" onclick="event.stopPropagation()">'+(s?'<img src="'+s+'" alt=""><label class="c">更換'+i+'</label><button class="x" data-k="'+k+'" onclick="delP(this.dataset.k)">刪除</button>':'<label class="u">＋ 上傳照片'+i+'</label>')+'</div>'}
+function show(w){if(!ok())return;if(w=="home"){cat=-1;["a","b","n","r","pr"].forEach(function(i){$(i).value=""});["z","t","h"].forEach(function(i){$(i).checked=false});go()}}
+function go(){page=1;draw()}
+function draw(){
+var a=$("a").value.trim().toUpperCase(),b=$("b").value.trim().toUpperCase(),n=$("n").value.trim(),r=$("r").value.trim(),pr=$("pr").value.trim();
+view=D.filter(function(x){
+if(cat>=0&&x[9]!=cat)return false;
+if(a&&x[0]<a)return false;if(b&&x[0]>b+"~")return false;
+if(n&&x[1].indexOf(n)<0)return false;if(r&&x[7].indexOf(r)<0)return false;if(pr&&x[8].indexOf(pr)<0)return false;
+if($("z").checked&&(tot(x)||0)<=0)return false;
+if($("t").checked&&wh(x)<=0)return false;
+if($("h").checked&&(tot(x)||0)<=0)return false;
+return true});
+$("ct").textContent="商品類別"+(cat>=0?"："+CATS[cat]:"");
+var tp=Math.max(1,Math.ceil(view.length/PS)),h="";
+function B(l,p,d,on){return '<button '+(d?"disabled ":"")+(on?'class="on" ':"")+'onclick="pgo('+p+')">'+l+'</button>'}
+h+=B("第一頁",1,page==1);for(var i=1;i<=tp&&i<=10;i++)h+=B(i,i,false,i==page);
+if(tp>10)h+=B("...",10,true);h+=B("下一頁",page+1,page>=tp)+B("最後一頁",tp,page>=tp);
+$("pg").innerHTML=h;
+var s=view.slice((page-1)*PS,page*PS);
+$("gd").innerHTML=s.length?s.map(function(x){var q=tot(x)||0;
+return '<div class="it" style="cursor:pointer" data-k="'+x[0]+'" onclick="openD(this.dataset.k)">'+photo(x)+'<div class="l">'+x[0]+'</div><div class="l">'+esc(x[1])+'</div>'+(x[2]?'<div class="l">'+x[2]+'</div>':'')+(x[3]?'<div class="l">'+x[3]+'</div>':'')+'<div class="l">售價：'+x[4].toLocaleString()+'</div><div class="l">庫存：<span class="'+(tot(x)!=null&&q<=0?"s":"")+'">'+(tot(x)==null?'未建檔':tot(x))+'</span>'+(x[7]?" ｜ "+esc(x[7]):"")+(x[8]?'<br><small>採購：'+esc(x[8])+'</small>':"")+'</div></div>'}).join(""):'<div class="none" style="grid-column:1/-1">查無符合條件的商品</div>'}
+var LOC=['員林門市','台中門市','員林倉庫','台中倉庫'],STK={},ISS={},CUR=null;
+function tot(x){var s=STK[x[0]];return s?s.reduce(function(a,b){return a+(+b||0)},0):null}
+function wh(x){var s=STK[x[0]];return s?(+s[2]||0)+(+s[3]||0):0}
+function closeD(){CUR=null;$('dt').innerHTML=''}
+function openD(k){CUR=k;var x=D.filter(function(y){return y[0]==k})[0],s=STK[k]||['','','',''],a=ISS[k]||[],t=tot(x),h='<div class=mb><div class=md><button class=cl onclick=closeD()>✕ 關閉</button><div class=dh><div class=dp>'+photo(x)+'</div><div class=di><div>商品編號：'+k+'</div><h2>'+esc(x[1])+'</h2><div class=pr>$'+x[4].toLocaleString()+'</div>'+(x[2]?'<p>'+esc(x[2])+'</p>':'')+(x[7]?'<p>'+esc(x[7])+'</p>':'')+'<h3>各門市／倉庫庫存</h3><div class=sg>';
+LOC.forEach(function(n,i){h+='<label>'+n+'：<input type=number min=0 data-i='+i+' value='+s[i]+'> PC</label>'});
+h+='</div><p>合計：<b>'+(t==null?'—':t)+' PC</b></p><button class=sb2 data-k='+k+' onclick=saveS(this.dataset.k)>儲存庫存</button> <span id=sm></span></div></div><div class=iss><h3>庫存問題照片</h3><div class=fr><span>位置：</span><select id=il>'+LOC.map(function(n){return'<option>'+n+'</option>'}).join('')+'</select></div><div class=fr><span>問題說明：</span><input id=ino type=text></div><div class=fr><span>選擇照片：</span><input id=ifl type=file accept=image/*></div><button class=sb2 data-k='+k+' onclick=addI(this.dataset.k)>上傳照片</button> <span id=im class=er></span><div class=mt><small>僅接受 JPG、JPEG、PNG，單張最多 5MB。</small></div><div>'+(a.length?a.map(function(v,i){return'<div class=it2><img src="'+v.img+'" alt=問題照片><div><b>'+v.loc+'</b> '+v.t+'<br>'+esc(v.note||'')+'</div><button data-k='+k+' data-i='+i+' onclick=delI(this)>刪除</button></div>'}).join(''):'<p class=mt>目前尚無問題照片。</p>')+'</div></div></div></div>';$('dt').innerHTML=h}
+var _d=draw;draw=function(){_d();if(CUR)openD(CUR)};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function pgo(p){page=p;draw();window.scrollTo(0,0)}
+$("cats").innerHTML='<li onclick="cat=-1;go()">全部商品</li>'+CATS.map(function(c,i){return '<li onclick="cat='+i+';go()">'+esc(c)+'</li>'}).join("");
+["u","p"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter")login()})});
+["a","b","n","r","pr"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key=="Enter")go()})});
+ini();
+
+var SB_URL='https://YOUR-PROJECT.supabase.co',SB_KEY='YOUR-ANON-KEY',USER=null,sb=null,BASE=SB_URL+'/storage/v1/object/public/photos/';
+function ok(){return !!USER}
+function msg(e){($('im')||$('pmsg')).textContent='操作失敗：'+(e.message||e)}
+function ini(){if(SB_URL.indexOf('YOUR')>=0){$('msg').textContent='尚未設定 Supabase 網址與金鑰';return}sb=supabase.createClient(SB_URL,SB_KEY);sb.auth.getSession().then(function(r){if(r.data.session){USER=r.data.session.user;enter()}});setInterval(function(){if(USER&&!CUR)loadAll()},30000)}
+function login(){var u=$('u').value.trim(),p=$('p').value;if(!sb)return;if(!u||!p){$('msg').textContent='帳號或密碼不可空白';return}$('msg').textContent='登入中…';sb.auth.signInWithPassword({email:u,password:p}).then(function(r){if(r.error){$('msg').textContent='帳號或密碼錯誤';return}USER=r.data.user;enter()})}
+function logout(){sb.auth.signOut().then(function(){location.reload()})}
+function enter(){$('login').style.display='none';$('app').style.display='block';$('out').style.display='';loadAll()}
+function loadAll(){return Promise.all([sb.from('products').select('*').order('sort'),sb.from('stock').select('*'),sb.from('issues').select('*').order('id')]).then(function(r){var e=r[0].error||r[1].error||r[2].error;if(e){$('pmsg').textContent='資料讀取失敗：'+e.message;return}
+D=r[0].data.map(function(p){return[p.code,p.name,p.spec||'',p.color||'',p.price,null,0,p.note||'','',p.cat,'']});
+PH={};r[0].data.forEach(function(p){if(p.photo_path)PH[p.code]=BASE+p.photo_path});
+STK={};r[1].data.forEach(function(s){(STK[s.code]=STK[s.code]||['','','',''])[s.loc]=s.qty});
+ISS={};r[2].data.forEach(function(v){(ISS[v.code]=ISS[v.code]||[]).push({id:v.id,loc:v.loc,note:v.note,img:BASE+v.photo_path,path:v.photo_path,t:v.created_at.slice(0,10)})});
+$('pmsg').textContent='';draw()})}
+function jpg(f,max){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',0.8)};im.onerror=rej;im.src=r.result};r.readAsDataURL(f)})}
+function put(dir,k,f,max){var p=dir+'/'+k+'-'+Date.now()+'.jpg';return jpg(f,max).then(function(b){return sb.storage.from('photos').upload(p,b,{contentType:'image/jpeg'})}).then(function(r){if(r.error)throw r.error;return p})}
+function chk(r){if(r&&r.error)throw r.error;return loadAll()}
+function upP(i){var k=i.dataset.k,f=i.files[0];if(!f)return;put('products',k,f,600).then(function(p){return sb.from('products').update({photo_path:p}).eq('code',k)}).then(chk).catch(msg)}
+function delP(k){sb.from('products').update({photo_path:null}).eq('code',k).then(chk).catch(msg)}
+function saveS(k){var v=[].map.call(document.querySelectorAll('#dt input[data-i]'),function(e){return Math.max(0,Math.floor(+e.value||0))}),t=new Date().toISOString();sb.from('stock').upsert(v.map(function(q,i){return{code:k,loc:i,qty:q,updated_by:USER.email,updated_at:t}})).then(chk).then(function(){$('sm').textContent='已儲存'}).catch(msg)}
+function addI(k){var f=$('ifl').files[0],m=$('im');if(!f){m.textContent='請先選擇照片';return}if(!/png|jpe?g/.test(f.type)){m.textContent='僅接受 JPG、JPEG、PNG';return}if(f.size>5242880){m.textContent='單張最多 5MB';return}var loc=$('il').value,note=$('ino').value;m.textContent='上傳中…';put('issues',k,f,900).then(function(p){return sb.from('issues').insert({code:k,loc:loc,note:note,photo_path:p,created_by:USER.email})}).then(chk).catch(msg)}
+function delI(b){var k=b.dataset.k,v=ISS[k][+b.dataset.i];sb.from('issues').delete().eq('id',v.id).then(chk).then(function(){sb.storage.from('photos').remove([v.path])}).catch(msg)}
+</script>
+</body>
+</html>
